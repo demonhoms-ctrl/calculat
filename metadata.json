@@ -1,0 +1,6 @@
+{
+  "name": "Dial Count",
+  "description": "A precision analog dial tally counter with a full-surface tactile tap pad.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

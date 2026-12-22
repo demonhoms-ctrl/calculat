@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bezel" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#434A54" />
+      <stop offset="50%" stop-color="#1E2228" />
+      <stop offset="100%" stop-color="#101216" />
+    </linearGradient>
+    <radialGradient id="face" cx="50%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#EEF0EC" />
+    </radialGradient>
+  </defs>
+  <!-- Rounded square app icon background -->
+  <rect x="0" y="0" width="512" height="512" rx="112" fill="#ECEEEA" />
+  <!-- Dark anodized clock bezel -->
+  <circle cx="256" cy="256" r="204" fill="url(#bezel)" />
+  <!-- Crisp white clock face -->
+  <circle cx="256" cy="256" r="180" fill="url(#face)" />
+  <!-- Hour ticks (red at 12, bold obsidian at 3, 6, 9, clean ticks elsewhere) -->
+  <g stroke-linecap="round">
+    <line x1="256" y1="92" x2="256" y2="128" stroke="#DC2626" stroke-width="16" />
+    <line x1="256" y1="384" x2="256" y2="420" stroke="#111317" stroke-width="14" />
+    <line x1="92" y1="256" x2="128" y2="256" stroke="#111317" stroke-width="14" />
+    <line x1="384" y1="256" x2="420" y2="256" stroke="#111317" stroke-width="14" />
+    <line x1="338" y1="114" x2="324" y2="138" stroke="#4B515A" stroke-width="9" />
+    <line x1="398" y1="174" x2="374" y2="188" stroke="#4B515A" stroke-width="9" />
+    <line x1="398" y1="338" x2="374" y2="324" stroke="#4B515A" stroke-width="9" />
+    <line x1="338" y1="398" x2="324" y2="374" stroke="#4B515A" stroke-width="9" />
+    <line x1="174" y1="398" x2="188" y2="374" stroke="#4B515A" stroke-width="9" />
+    <line x1="114" y1="338" x2="138" y2="324" stroke="#4B515A" stroke-width="9" />
+    <line x1="114" y1="174" x2="138" y2="188" stroke="#4B515A" stroke-width="9" />
+    <line x1="174" y1="114" x2="188" y2="138" stroke="#4B515A" stroke-width="9" />
+  </g>
+  <!-- Hour hand (pointing to ~10) -->
+  <line x1="256" y1="256" x2="188" y2="202" stroke="#16181B" stroke-width="20" stroke-linecap="round" />
+  <!-- Minute hand (pointing to ~2) -->
+  <line x1="256" y1="256" x2="344" y2="176" stroke="#16181B" stroke-width="15" stroke-linecap="round" />
+  <!-- Signature long red second hand -->
+  <line x1="256" y1="286" x2="256" y2="136" stroke="#DC2626" stroke-width="9" stroke-linecap="round" />
+  <circle cx="256" cy="278" r="10" fill="#DC2626" />
+  <!-- Center pivot cap -->
+  <circle cx="256" cy="256" r="17" fill="#1A1D21" />
+  <circle cx="256" cy="256" r="7" fill="#DC2626" />
+</svg>

@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #eceeea;
+    color: #16181b;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overscroll-behavior: none;
+  }
+
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.tap-pad-texture {
+  background-image: radial-gradient(circle, rgba(22, 24, 27, 0.085) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.dial-bezel-shadow {
+  box-shadow:
+    0 18px 40px -20px rgba(22, 24, 27, 0.22),
+    0 4px 12px -4px rgba(22, 24, 27, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -2px 6px rgba(22, 24, 27, 0.06);
+}
+
+.dial-face-shadow {
+  box-shadow:
+    inset 0 3px 10px rgba(22, 24, 27, 0.09),
+    inset 0 1px 2px rgba(22, 24, 27, 0.08),
+    0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.tap-pad-surface {
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.72),
+    inset 0 -4px 12px rgba(22, 24, 27, 0.05),
+    0 10px 24px -16px rgba(22, 24, 27, 0.25);
+}
+
+.tap-pad-surface-pressed {
+  box-shadow:
+    inset 0 4px 14px rgba(22, 24, 27, 0.12),
+    inset 0 1px 3px rgba(22, 24, 27, 0.08);
+}
+
+@keyframes tap-ripple-expand {
+  0% {
+    transform: translate(-50%, -50%) scale(0.15);
+    opacity: 0.42;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.8);
+    opacity: 0;
+  }
+}
+
+.animate-tap-ripple {
+  animation: tap-ripple-expand 520ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes milestone-ring {
+  0% {
+    transform: scale(0.985);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.06);
+    opacity: 0;
+  }
+}
+
+.animate-milestone-ring {
+  animation: milestone-ring 650ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes needle-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+.animate-cap-pulse {
+  animation: needle-pulse 360ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.clock-second-transition {
+  transition: transform 180ms cubic-bezier(0.28, 1.38, 0.36, 1);
+}
+
+@keyframes timer-alert-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.48;
+  }
+}
+
+.animate-timer-alert {
+  animation: timer-alert-pulse 900ms ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-tap-ripple,
+  .animate-milestone-ring,
+  .animate-cap-pulse {
+    animation: none;
+    opacity: 0;
+  }
+  .animate-timer-alert {
+    animation: none;
+    opacity: 1;
+  }
+  .clock-second-transition {
+    transition: none;
+  }
+}
